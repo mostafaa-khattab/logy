@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <title>لعبة النقر السريع</title>
+
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+            background-color: #f0f2f5;
+        }
+
+        .game-container {
+            text-align: center;
+            background: white;
+            padding: 20px;
+            border-radius: 15px;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+            width: 400px;
+        }
+
+        #game-area {
+            width: 100%;
+            height: 300px;
+            border: 2px dashed #ccc;
+            position: relative;
+            margin-top: 20px;
+            overflow: hidden;
+            background-color: #fafafa;
+        }
+
+        #target {
+            width: 50px;
+            height: 50px;
+            background-color: #ff4757;
+            position: absolute;
+            border-radius: 50%;
+            cursor: pointer;
+            display: none;
+        }
+
+        button {
+            padding: 10px 25px;
+            font-size: 16px;
+            background-color: #2ed573;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background-color: #26af5f;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="game-container">
+    <h1>لعبة النقر السريع!</h1>
+    <p>النقاط: <span id="score">0</span></p>
+    <p>الوقت المتبقي: <span id="time">10</span> ثانية</p>
+    <button id="start-btn">ابدأ اللعب</button>
+
+    <div id="game-area">
+        <div id="target"></div>
+    </div>
+</div>
+
+<script>
+let score = 0;
+let timeLeft = 10;
+let timer;
+
+const scoreDisplay = document.getElementById('score');
+const timeDisplay = document.getElementById('time');
+const target = document.getElementById('target');
+const startBtn = document.getElementById('start-btn');
+const gameArea = document.getElementById('game-area');
+
+// بدء اللعبة
+startBtn.addEventListener('click', () => {
+    score = 0;
+    timeLeft = 10;
+    scoreDisplay.innerText = score;
+    timeDisplay.innerText = timeLeft;
+    startBtn.disabled = true;
+    target.style.display = 'block';
+
+    moveTarget();
+
+    timer = setInterval(() => {
+        timeLeft--;
+        timeDisplay.innerText = timeLeft;
+
+        if (timeLeft <= 0) {
+            clearInterval(timer);
+            target.style.display = 'none';
+            startBtn.disabled = false;
+            alert("انتهى الوقت! نقاطك هي: " + score);
+        }
+    }, 1000);
+});
+
+// تحريك الهدف
+function moveTarget() {
+    const maxX = gameArea.clientWidth - target.clientWidth;
+    const maxY = gameArea.clientHeight - target.clientHeight;
+
+    const randomX = Math.floor(Math.random() * maxX);
+    const randomY = Math.floor(Math.random() * maxY);
+
+    target.style.left = randomX + 'px';
+    target.style.top = randomY + 'px';
+}
+
+// عند الضغط على الهدف
+target.addEventListener('click', () => {
+    score++;
+    scoreDisplay.innerText = score;
+    moveTarget();
+});
+</script>
+
+</body>
+</html>
